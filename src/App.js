@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import {Component} from 'react'
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import Welcome from './components/Welcome'
+
+import './App.css'
+
+class App extends Component {
+  state = {
+    // isLoggedIn: true,
+    isLoggedIn: true,
+  }
+
+  // renderAuthButton = () => {
+  //   const {isLoggedIn} = this.state
+  //   if (isLoggedIn === true) {
+  //     return <button>Logout</button>
+  //   }
+  //   return <button>Login</button>
+  // }
+
+  render() {
+    const {isLoggedIn} = this.state
+    // let authButton
+    // if (isLoggedIn === true) {
+    //   authButton = <button>Logout</button>
+    // } else {
+    //   authButton = <button>Login</button>
+    // }
+    // inside return we write this for other conditional rendering - <Welcome  greeting="user" name="Revanth"/>
+    return (
+      <div className="container">
+        <Welcome name="Revanth" greeting="Hello"/>
+        {isLoggedIn && <button>Logout</button>}
+        {!isLoggedIn && <button>Login</button>}
+      </div>
+    )
+  }
 }
 
-export default App;
+export default App
